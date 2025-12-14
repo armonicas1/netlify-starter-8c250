@@ -1,0 +1,27 @@
+name: Validate Netlify Static
+
+on:
+  push:
+    branches: [ main, add/netlify-instructions ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install tomli
+
+    - name: Run Netlify static validation
+      run: python scripts/validate_netlify_static.py
